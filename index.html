@@ -1,0 +1,935 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Valentine</title>
+  <style>
+    :root {
+      --bg-1: #fff8f1;
+      --bg-2: #ffd9e2;
+      --ink: #2a1a22;
+      --accent: #ef476f;
+      --accent-2: #ff8fab;
+      --panel: rgba(255, 255, 255, 0.72);
+      --shadow: 0 12px 28px rgba(52, 22, 34, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background: radial-gradient(1200px at 10% 10%, #ffe8ef, transparent 65%),
+                  radial-gradient(800px at 85% 20%, #ffd7cc, transparent 70%),
+                  linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .heart {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: var(--accent-2);
+      transform: rotate(45deg);
+      opacity: 0.15;
+      pointer-events: none;
+      animation: floatUp 13s linear infinite;
+      z-index: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    .heart::before { left: -7px; }
+    .heart::after { top: -7px; }
+
+    @keyframes floatUp {
+      from { transform: translateY(8vh) rotate(45deg) scale(0.6); }
+      to { transform: translateY(-120vh) rotate(45deg) scale(1.2); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+      background: rgba(255, 247, 250, 0.66);
+      border-bottom: 1px solid rgba(239, 71, 111, 0.16);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #891f3a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(239, 71, 111, 0.2);
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(239, 71, 111, 0.5);
+      color: #7a1130;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 18px 16px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin: 0 0 12px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .dynamic-compliment {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      color: #7f1534;
+      background: linear-gradient(120deg, #ffe6ee, #ffd8e6);
+      min-height: 2.4rem;
+    }
+
+    .heartbeat-zone {
+      margin-top: 18px;
+      min-height: 210px;
+      border-radius: 18px;
+      border: 1px solid rgba(239, 71, 111, 0.25);
+      background: radial-gradient(circle at 50% 30%, #3a1022 0%, #220713 45%, #15040d 100%);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 40px rgba(255, 119, 157, 0.15);
+    }
+
+    .pulse-heart {
+      --heart-scale: 1;
+      width: 78px;
+      height: 78px;
+      background: linear-gradient(145deg, #ff7ca4, #ef476f);
+      transform: rotate(45deg) scale(var(--heart-scale));
+      border-radius: 10px;
+      position: relative;
+      z-index: 3;
+      transition: transform 0.14s ease-out, filter 0.2s ease;
+      filter: drop-shadow(0 0 12px rgba(255, 90, 133, 0.5));
+    }
+
+    .pulse-heart::before,
+    .pulse-heart::after {
+      content: "";
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .pulse-heart::before { left: -39px; }
+    .pulse-heart::after { top: -39px; }
+
+    .pulse-heart.beat {
+      --heart-scale: 1.2;
+      filter: drop-shadow(0 0 26px rgba(255, 120, 160, 0.95));
+    }
+
+    .heart-ripple {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border: 2px solid rgba(255, 128, 170, 0.7);
+      border-radius: 50%;
+      transform: scale(0.5);
+      animation: rippleOut 1.35s ease-out forwards;
+      z-index: 2;
+    }
+
+    @keyframes rippleOut {
+      to {
+        transform: scale(3.3);
+        opacity: 0;
+      }
+    }
+
+    .heartbeat-meta {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      letter-spacing: 0.04em;
+      color: #ffdbe6;
+      z-index: 4;
+    }
+
+    .quick-notes {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .smile-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(19, 5, 12, 0.72);
+      z-index: 99;
+      backdrop-filter: blur(8px);
+    }
+
+    .smile-modal.open {
+      display: grid;
+    }
+
+    .smile-card {
+      width: min(92vw, 560px);
+      background: linear-gradient(140deg, #fff8fb, #ffe8f0);
+      border: 1px solid rgba(239, 71, 111, 0.3);
+      border-radius: 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      padding: 14px;
+      position: relative;
+      animation: popIn 0.28s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .smile-card img {
+      width: 100%;
+      height: min(64vh, 460px);
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(239, 71, 111, 0.25);
+      background: linear-gradient(120deg, #ffd4e0, #fff6d6);
+    }
+
+    .smile-card p {
+      margin: 10px 4px 4px;
+      text-align: center;
+      font-weight: 700;
+      color: #6c1533;
+    }
+
+    .close-smile {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      background: #ef476f;
+      color: #fff;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1px dashed rgba(127, 21, 52, 0.3);
+      border-radius: 12px;
+      padding: 10px;
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .photo-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid rgba(239, 71, 111, 0.24);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      background: linear-gradient(120deg, #ffd4e0, #fff6d6);
+    }
+
+    .photo-card label {
+      padding: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #7d1840;
+      text-align: center;
+    }
+
+    .photo-card input { display: none; }
+
+    .retro-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: start;
+    }
+
+    canvas {
+      width: min(96vw, 520px);
+      height: min(96vw, 520px);
+      max-width: 520px;
+      max-height: 520px;
+      border-radius: 14px;
+      border: 6px solid #311220;
+      background: #14080f;
+      image-rendering: pixelated;
+      box-shadow: 0 8px 24px rgba(24, 6, 13, 0.35);
+    }
+
+    .game-panel {
+      min-width: 180px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .game-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #ef476f, #d52f5a);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, 54px);
+      gap: 6px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .controls button {
+      width: 54px;
+      height: 40px;
+      padding: 0;
+      text-align: center;
+    }
+
+    #startBtn {
+      width: 100%;
+      min-height: 44px;
+    }
+
+    .controls button:nth-child(1) { grid-column: 2; }
+    .controls button:nth-child(2) { grid-column: 1; grid-row: 2; }
+    .controls button:nth-child(3) { grid-column: 2; grid-row: 2; }
+    .controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #7d2947;
+      font-weight: 700;
+    }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; }
+      .retro-wrap { grid-template-columns: 1fr; }
+      nav {
+        padding: 12px 14px;
+      }
+
+      .brand {
+        width: 100%;
+        font-size: 1.35rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        flex: 0 0 auto;
+      }
+
+      section {
+        margin: 24px auto;
+        padding: 14px 12px;
+      }
+
+      .panel {
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.9rem, 8vw, 2.5rem);
+      }
+
+      .hero p {
+        font-size: 1.12rem;
+      }
+
+      .game-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .game-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .controls {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .game-stats {
+        grid-template-columns: 1fr;
+      }
+
+      canvas {
+        width: min(92vw, 420px);
+        height: min(92vw, 420px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">My Valentine</div>
+      <div class="nav-links">
+        <a href="#home">Beautiful Soul</a>
+        <a href="#home">Kind Heart</a>
+        <a href="#" id="favoriteSmileLink">My Favorite Smile</a>
+        <a href="#album">Album</a>
+        <a href="#game">Retro Game</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <article class="panel">
+        <h1>Happy Valentine's Day, Love.</h1>
+        <p>
+          This little website is for you. Every section here is a reminder that life feels brighter, calmer,
+          and happier with you in it.
+        </p>
+        <div class="dynamic-compliment" id="compliment">You make ordinary days feel magical.</div>
+        <div class="heartbeat-zone" id="heartbeatZone">
+          <div class="pulse-heart" id="pulseHeart"></div>
+          <div class="heartbeat-meta">
+            <span id="beatStatus">78 BPM</span>
+            <span id="beatTime">--:--:--</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="panel">
+        <h2>Things I Love About You</h2>
+        <div class="quick-notes" id="notes">
+          <div class="chip">You are caring and thoughtful.</div>
+          <div class="chip">You support me in every phase.</div>
+          <div class="chip">Your laugh is my favorite sound.</div>
+          <div class="chip">You make every memory special.</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="album" class="panel">
+      <h2>Our Album</h2>
+      <p>Add your photos. Realtime Database sync keeps them safe after hosting.</p>
+      <div class="album-grid" id="albumGrid"></div>
+    </section>
+
+    <section id="game" class="panel">
+      <h2>Retro Game: Love Snake</h2>
+      <p>Use arrow keys or on-screen controls. Eat hearts, avoid walls and your own trail.</p>
+      <div class="retro-wrap">
+        <canvas id="snake" width="320" height="320"></canvas>
+        <div class="game-panel">
+          <div class="game-stats">
+            <div class="chip">Score: <span id="score">0</span></div>
+            <div class="chip">Best: <span id="best">0</span></div>
+          </div>
+          <button id="startBtn">Start / Restart</button>
+          <div class="controls">
+            <button data-dir="up">U</button>
+            <button data-dir="left">L</button>
+            <button data-dir="down">D</button>
+            <button data-dir="right">R</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="smile-modal" id="smileModal" aria-hidden="true">
+    <div class="smile-card">
+      <button class="close-smile" id="closeSmileBtn" aria-label="Close">X</button>
+      <img id="favoriteSmileImage" alt="Her beautiful smile" />
+      <p>My favorite smile in the world.</p>
+    </div>
+  </div>
+
+  <footer>Made with love on February 14</footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script>
+    // Floating hearts background
+    for (let i = 0; i < 24; i++) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDelay = Math.random() * 12 + "s";
+      h.style.animationDuration = 8 + Math.random() * 10 + "s";
+      h.style.opacity = (0.08 + Math.random() * 0.2).toFixed(2);
+      document.body.appendChild(h);
+    }
+
+    // Rotating compliments
+    const compliments = [
+      "You make ordinary days feel magical.",
+      "Your kindness is my favorite superpower.",
+      "You are the calm in every storm.",
+      "Every laugh with you is a core memory.",
+      "You are beautiful inside and out."
+    ];
+    let cIdx = 0;
+    const compEl = document.getElementById("compliment");
+    setInterval(() => {
+      cIdx = (cIdx + 1) % compliments.length;
+      compEl.textContent = compliments[cIdx];
+    }, 2800);
+
+    // Immersive real-time heartbeat
+    const pulseHeart = document.getElementById("pulseHeart");
+    const heartbeatZone = document.getElementById("heartbeatZone");
+    const beatStatus = document.getElementById("beatStatus");
+    const beatTime = document.getElementById("beatTime");
+    let bpm = 78;
+    let beatCounter = 0;
+
+    function stampTime() {
+      beatTime.textContent = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    function triggerBeat(strength = 1) {
+      if (!pulseHeart || !heartbeatZone) return;
+      pulseHeart.classList.add("beat");
+      pulseHeart.style.transitionDuration = `${Math.max(0.12, strength * 0.16)}s`;
+      setTimeout(() => pulseHeart.classList.remove("beat"), 120);
+
+      const ripple = document.createElement("div");
+      ripple.className = "heart-ripple";
+      ripple.style.opacity = String(0.55 * strength);
+      heartbeatZone.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 1400);
+
+      beatCounter++;
+      if (beatCounter % 8 === 0) {
+        bpm = 74 + Math.floor(Math.random() * 10);
+      }
+      beatStatus.textContent = `${bpm} BPM`;
+      stampTime();
+    }
+
+    function heartbeatLoop() {
+      const beatMs = 60000 / bpm;
+      triggerBeat(1);
+      setTimeout(() => triggerBeat(0.72), beatMs * 0.34);
+      setTimeout(heartbeatLoop, beatMs);
+    }
+
+    stampTime();
+    heartbeatLoop();
+
+    // Favorite smile modal
+    const favoriteSmileLink = document.getElementById("favoriteSmileLink");
+    const smileModal = document.getElementById("smileModal");
+    const closeSmileBtn = document.getElementById("closeSmileBtn");
+    const favoriteSmileImage = document.getElementById("favoriteSmileImage");
+
+    function openSmileModal() {
+      const fallback = `data:image/svg+xml;utf8,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='640' height='460'><defs><linearGradient id='g' x1='0' x2='1'><stop stop-color='#ffd6e6'/><stop offset='1' stop-color='#fff1c9'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><text x='50%' y='50%' text-anchor='middle' font-family='Verdana' font-size='26' fill='#7f2342'>Upload her photo in Album slot 1</text></svg>")}`;
+      favoriteSmileImage.src = favoriteSmileUrl || albumState[0] || fallback;
+      smileModal.classList.add("open");
+      smileModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSmileModal() {
+      smileModal.classList.remove("open");
+      smileModal.setAttribute("aria-hidden", "true");
+    }
+
+    if (favoriteSmileLink && smileModal && closeSmileBtn) {
+      favoriteSmileLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        openSmileModal();
+      });
+      closeSmileBtn.addEventListener("click", closeSmileModal);
+      smileModal.addEventListener("click", (e) => {
+        if (e.target === smileModal) closeSmileModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeSmileModal();
+      });
+    }
+
+    // Album with Firebase Realtime Database sync + local fallback
+    const albumGrid = document.getElementById("albumGrid");
+    const SLOT_COUNT = 6;
+    const albumState = JSON.parse(localStorage.getItem("valentine_album") || "[]");
+    let favoriteSmileUrl = localStorage.getItem("valentine_featured_smile") || "";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDcf9rczTSFKO6Cs8vMsa-mJHlXu2QNRRk",
+      authDomain: "yukti-ec4dd.firebaseapp.com",
+      databaseURL: "https://yukti-ec4dd-default-rtdb.firebaseio.com",
+      projectId: "yukti-ec4dd",
+      storageBucket: "yukti-ec4dd.firebasestorage.app",
+      messagingSenderId: "262577501070",
+      appId: "1:262577501070:web:9e70c16288cb33e8f1eadf",
+      measurementId: "G-0N5T3QRM6M"
+    };
+
+    let rtdb = null;
+    let albumRef = null;
+    const firebaseReady = window.firebase && firebaseConfig.apiKey !== "REPLACE_ME";
+
+    if (firebaseReady) {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      rtdb = firebase.database();
+      albumRef = rtdb.ref("valentine/album");
+    }
+
+    async function saveCloudState() {
+      if (!albumRef) return;
+      await albumRef.set({
+        photos: albumState,
+        favoriteSmileUrl: favoriteSmileUrl || albumState[0] || "",
+        updatedAt: Date.now()
+      });
+    }
+
+    async function loadCloudState() {
+      if (!albumRef) return;
+      const snap = await albumRef.once("value");
+      const data = snap.val() || {};
+      const photos = Array.isArray(data.photos) ? data.photos : [];
+      for (let i = 0; i < SLOT_COUNT; i++) {
+        albumState[i] = photos[i] || albumState[i] || "";
+      }
+      favoriteSmileUrl = data.favoriteSmileUrl || favoriteSmileUrl || albumState[0] || "";
+      localStorage.setItem("valentine_album", JSON.stringify(albumState));
+      localStorage.setItem("valentine_featured_smile", favoriteSmileUrl);
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function optimizeImage(file) {
+      const raw = await readFileAsDataURL(file);
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1200;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const c = canvas.getContext("2d");
+          c.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        };
+        img.onerror = () => resolve(raw);
+        img.src = raw;
+      });
+    }
+
+    function renderAlbum() {
+      if (!albumGrid) return;
+      albumGrid.innerHTML = "";
+      for (let i = 0; i < SLOT_COUNT; i++) {
+        const card = document.createElement("div");
+        card.className = "photo-card";
+
+        const img = document.createElement("img");
+        img.alt = `Memory ${i + 1}`;
+        img.src = albumState[i] || `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><defs><linearGradient id='g' x1='0' x2='1'><stop stop-color='#ffd6e6'/><stop offset='1' stop-color='#fff1c9'/></linearGradient></defs><rect fill='url(#g)' width='100%' height='100%'/><text x='50%' y='50%' text-anchor='middle' font-family='Verdana' font-size='28' fill='#7f2342'>Add your photo ${i + 1}</text></svg>`)}`;
+
+        const label = document.createElement("label");
+        label.textContent = "Choose Photo";
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = "image/*";
+        input.addEventListener("change", async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          let encoded = null;
+          try {
+            encoded = await optimizeImage(file);
+          } catch (err) {
+            console.error("Image optimization failed; using raw file.", err);
+            encoded = await readFileAsDataURL(file);
+          }
+
+          albumState[i] = encoded;
+          if (!favoriteSmileUrl || i === 0) {
+            favoriteSmileUrl = albumState[0] || encoded;
+            localStorage.setItem("valentine_featured_smile", favoriteSmileUrl);
+          }
+          localStorage.setItem("valentine_album", JSON.stringify(albumState));
+          try {
+            await saveCloudState();
+          } catch (err) {
+            console.error("Cloud save failed; local copy kept.", err);
+          }
+          renderAlbum();
+        });
+
+        label.appendChild(input);
+        card.append(img, label);
+        albumGrid.appendChild(card);
+      }
+    }
+    // Always render local/fallback cards immediately, then hydrate from cloud.
+    renderAlbum();
+    (async () => {
+      try {
+        await loadCloudState();
+        renderAlbum();
+      } catch (err) {
+        console.error("Cloud read failed; continuing with local photos.", err);
+      }
+    })();
+
+    // Retro snake game
+    const canvas = document.getElementById("snake");
+    const ctx = canvas.getContext("2d");
+    const grid = 16;
+    const tileCount = canvas.width / grid;
+    let snake = [{ x: 8, y: 8 }];
+    let dir = { x: 1, y: 0 };
+    let nextDir = { x: 1, y: 0 };
+    let food = { x: 12, y: 8 };
+    let score = 0;
+    let running = false;
+    let timer;
+
+    const scoreEl = document.getElementById("score");
+    const bestEl = document.getElementById("best");
+    const bestKey = "valentine_snake_best";
+    let best = Number(localStorage.getItem(bestKey) || 0);
+    bestEl.textContent = best;
+
+    function spawnFood() {
+      let ok = false;
+      while (!ok) {
+        food.x = Math.floor(Math.random() * tileCount);
+        food.y = Math.floor(Math.random() * tileCount);
+        ok = !snake.some(s => s.x === food.x && s.y === food.y);
+      }
+    }
+
+    function resetGame() {
+      snake = [{ x: 8, y: 8 }];
+      dir = { x: 1, y: 0 };
+      nextDir = { x: 1, y: 0 };
+      score = 0;
+      scoreEl.textContent = "0";
+      spawnFood();
+      running = true;
+      clearInterval(timer);
+      timer = setInterval(loop, 110);
+    }
+
+    function drawCell(x, y, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x * grid + 1, y * grid + 1, grid - 2, grid - 2);
+    }
+
+    function loop() {
+      dir = nextDir;
+      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+      if (head.x < 0 || head.y < 0 || head.x >= tileCount || head.y >= tileCount || snake.some(s => s.x === head.x && s.y === head.y)) {
+        running = false;
+        clearInterval(timer);
+        if (score > best) {
+          best = score;
+          localStorage.setItem(bestKey, String(best));
+          bestEl.textContent = String(best);
+        }
+        return;
+      }
+
+      snake.unshift(head);
+      if (head.x === food.x && head.y === food.y) {
+        score++;
+        scoreEl.textContent = String(score);
+        spawnFood();
+      } else {
+        snake.pop();
+      }
+
+      ctx.fillStyle = "#120913";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let y = 0; y < tileCount; y++) {
+        for (let x = 0; x < tileCount; x++) {
+          if ((x + y) % 2 === 0) {
+            ctx.fillStyle = "rgba(255,255,255,0.03)";
+            ctx.fillRect(x * grid, y * grid, grid, grid);
+          }
+        }
+      }
+
+      snake.forEach((s, i) => drawCell(s.x, s.y, i === 0 ? "#ff4f7b" : "#ff8cab"));
+      drawCell(food.x, food.y, "#ffdb5c");
+    }
+
+    function setDirection(d) {
+      if (d === "up" && dir.y !== 1) nextDir = { x: 0, y: -1 };
+      if (d === "down" && dir.y !== -1) nextDir = { x: 0, y: 1 };
+      if (d === "left" && dir.x !== 1) nextDir = { x: -1, y: 0 };
+      if (d === "right" && dir.x !== -1) nextDir = { x: 1, y: 0 };
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+      if (key === "arrowup" || key === "w") setDirection("up");
+      if (key === "arrowdown" || key === "s") setDirection("down");
+      if (key === "arrowleft" || key === "a") setDirection("left");
+      if (key === "arrowright" || key === "d") setDirection("right");
+      if (!running && key === " ") resetGame();
+    });
+
+    document.querySelectorAll(".controls button").forEach(btn => {
+      btn.addEventListener("click", () => setDirection(btn.dataset.dir));
+    });
+
+    document.getElementById("startBtn").addEventListener("click", resetGame);
+    resetGame();
+  </script>
+</body>
+</html>
